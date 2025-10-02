@@ -5,7 +5,17 @@ export default {
         "./src/**/*.{js,ts,jsx,tsx}", // ✅ important for React
     ],
     theme: {
-        extend: {},
+        extend: {
+            keyframes: {
+                gradient: {
+                    "0%, 100%": { backgroundPosition: "0% 50%" },
+                    "50%": { backgroundPosition: "100% 50%" },
+                },
+            },
+            animation: {
+                gradient: "gradient 5s ease infinite",
+            },
+        },
     },
     plugins: [],
 };

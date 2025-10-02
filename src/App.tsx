@@ -613,7 +613,11 @@ const SundaySchoolApp = () => {
 
             {/* Main Content */}
             <div className="container mx-auto px-4 py-8 max-w-6xl">
-                <h2 className="text-3xl md:text-4xl font-bold text-center mb-6">
+                <h2
+                    className="text-3xl md:text-4xl font-bold text-center mb-6 
+             bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 
+             bg-[length:200%_200%] bg-clip-text text-transparent animate-gradient"
+                >
                     {contentData.lessonTitle}
                 </h2>
 
@@ -988,7 +992,7 @@ const SundaySchoolApp = () => {
                                                         : "bg-gray-50"
                                                 } p-5 rounded-lg`}
                                             >
-                                                <h4 className="text-xl font-semibold mb-2 text-blue-600">
+                                                <h4 className="text-xl font-bold mb-2 text-teal-900">
                                                     {idx + 1}. {section.title}
                                                 </h4>
 
