@@ -1,10 +1,7 @@
 import logo from "./assets/logo.png";
+import Header from "./components/Header";
 import { useState, useEffect } from "react";
 import {
-    Moon,
-    Sun,
-    Plus,
-    Minus,
     BookOpen,
     Award,
     CheckCircle,
@@ -12,6 +9,7 @@ import {
     Save,
     X,
     Clock,
+    Plus,
 } from "lucide-react";
 
 // Scripture Database
@@ -190,6 +188,70 @@ const SundaySchoolApp = () => {
     >([]);
     const [commitmentInput, setCommitmentInput] = useState("");
     const [editingContent, setEditingContent] = useState<string | null>(null);
+    // const [contentData, setContentData] = useState({
+    //     lessonDate: "October 5, 2025",
+    //     lessonTitle: "Visiting the Daughters of the Land",
+    //     memoryVerse:
+    //         "For if ye live after the flesh, ye shall die: but if ye through the Spirit do mortify the deeds of the body, ye shall live. - Romans 8:13",
+    //     introduction:
+    //         "Every child of God must realize that there are two kinds of people on earth since after the fall of human race. The Godly referred as the children of God while the worldly referred to the unbelieving children of Satan. Both sides have their standard of living and one is an abomination to the other Gal. 5:17. A Christian who admires worldliness and yielded to it like Sis. Dinah will have many afflictions.",
+    //     aims: "To discourage Christians from endorsing worldly citizens and character",
+    //     objectives: "To save God's children from calamity and hell fire.",
+    //     lessonIntro:
+    //         "Dinah, a bondage child of Israel and a type of Christian, arose one day, left the Kingdom and unite herself with the Hivites, an heathen nation (unbelievers). That singular action initiated ugly incidents upon her and people.",
+    //     lessonPoints: [
+    //         {
+    //             title: 'The clause "WENT OUT TO SEE THE DAUGHTERS OF THE LAND" denotes determination',
+    //             content: "",
+    //             subPoints: [
+    //                 {
+    //                     title: "To Be-Friend Unbelievers",
+    //                     content: "Unbelieving friends will ruin you.",
+    //                     scripture: "1 John 2:15-17",
+    //                 },
+    //                 {
+    //                     title: "To Experience The World",
+    //                     content:
+    //                         "She felt that she was missing immorality, idolatry, stealing, drunkenness, etc and decided to make up. Pray and work not experience it.",
+    //                 },
+    //                 {
+    //                     title: "To Mix Up With the Ungodly",
+    //                     content:
+    //                         "She was enticed by the many ungodly activities to overcome boredom but she could have been busy with many kingdom work.",
+    //                 },
+    //                 {
+    //                     title: "To Change Environment and People",
+    //                     content:
+    //                         "The kingdom and people became obsolete and old fashioned in her heart like some present Christians leaving a pathway for trouble to invade. Some environment and people are prone to trouble.",
+    //                 },
+    //             ],
+    //         },
+    //         {
+    //             title: "The Appealing World",
+    //             content:
+    //                 "The world and its people often put up attractive advertisement that is meant to keep its captives and lure others. Let us not give ourselves to the world like Dinah and some Christians did.",
+    //             subPoints: [],
+    //         },
+    //         {
+    //             title: "Lack of Knowledge",
+    //             content:
+    //                 "Dinah was ignorant of who and what she was and the privileges she has for being a child of the Kingdom of God. It is the case of many Christians today as they give up God for Grave, Grace for Disgrace, Heaven for Hell, Success for Suffering, etc. The world is crying for salvation only that they are negotiating for it by their terms and it is impossible. Don't dabble into the world nor admire them because it can open grave and because those inside are clamoring to where you are.",
+    //             subPoints: [],
+    //         },
+    //     ],
+
+    //     conclusion:
+    //         "Those who haven't known poverty and live in the slum may think that it is a pattern. Don't dare it because experience is awful. Child of God be warned.",
+    //     prayerPoints: [
+    //         "Lord, thank You for opening my eyes to the dangers of worldliness. Deliver me from every desire that draws me away from You.",
+    //         "Father, keep me from ungodly associations that can ruin my faith. Help me to choose Kingdom friendships that strengthen my walk with You.",
+    //         "Holy Spirit, teach me to mortify the deeds of the flesh daily, that I may live in victory as Your Word declares in Romans 8:13.",
+    //         "Lord, save me from ignorance that destroys. Fill me with knowledge of Your Word, so that I may not exchange grace for disgrace or heaven for hell.",
+    //         "Father, help me to remain steadfast in the old path of holiness and not be enticed by the appealing ways of the world.",
+    //     ],
+    // });
+
+    // App loading effect
     const [contentData, setContentData] = useState({
         lessonDate: "October 5, 2025",
         lessonTitle: "Visiting the Daughters of the Land",
@@ -215,16 +277,19 @@ const SundaySchoolApp = () => {
                         title: "To Experience The World",
                         content:
                             "She felt that she was missing immorality, idolatry, stealing, drunkenness, etc and decided to make up. Pray and work not experience it.",
+                        scripture: "",
                     },
                     {
                         title: "To Mix Up With the Ungodly",
                         content:
                             "She was enticed by the many ungodly activities to overcome boredom but she could have been busy with many kingdom work.",
+                        scripture: "",
                     },
                     {
                         title: "To Change Environment and People",
                         content:
                             "The kingdom and people became obsolete and old fashioned in her heart like some present Christians leaving a pathway for trouble to invade. Some environment and people are prone to trouble.",
+                        scripture: "",
                     },
                 ],
             },
@@ -241,7 +306,6 @@ const SundaySchoolApp = () => {
                 subPoints: [],
             },
         ],
-
         conclusion:
             "Those who haven't known poverty and live in the slum may think that it is a pattern. Don't dare it because experience is awful. Child of God be warned.",
         prayerPoints: [
@@ -253,7 +317,6 @@ const SundaySchoolApp = () => {
         ],
     });
 
-    // App loading effect
     useEffect(() => {
         const interval = setInterval(() => {
             setLoadingProgress((prev) => {
@@ -430,14 +493,14 @@ const SundaySchoolApp = () => {
     };
 
     // Update lesson point
-    // const updateLessonPoint = (index: number, field: string, value: string) => {
-    //     setContentData((prev) => ({
-    //         ...prev,
-    //         lessonPoints: prev.lessonPoints.map((point, i) =>
-    //             i === index ? { ...point, [field]: value } : point
-    //         ),
-    //     }));
-    // };
+    const updateLessonPoint = (index: number, field: string, value: string) => {
+        setContentData((prev) => ({
+            ...prev,
+            lessonPoints: prev.lessonPoints.map((point, i) =>
+                i === index ? { ...point, [field]: value } : point
+            ),
+        }));
+    };
 
     // Update prayer point
     const updatePrayerPoint = (index: number, value: string) => {
@@ -445,6 +508,67 @@ const SundaySchoolApp = () => {
             ...prev,
             prayerPoints: prev.prayerPoints.map((prayer, i) =>
                 i === index ? value : prayer
+            ),
+        }));
+    };
+
+    // Update lesson sub-point
+    const updateLessonSubPoint = (
+        pointIndex: number,
+        subIndex: number,
+        field: string,
+        value: string
+    ) => {
+        setContentData((prev) => ({
+            ...prev,
+            lessonPoints: prev.lessonPoints.map((point, i) =>
+                i === pointIndex
+                    ? {
+                          ...point,
+                          subPoints: point.subPoints.map((sub, j) =>
+                              j === subIndex ? { ...sub, [field]: value } : sub
+                          ),
+                      }
+                    : point
+            ),
+        }));
+    };
+
+    // Add new sub-point
+    const addLessonSubPoint = (pointIndex: number) => {
+        setContentData((prev) => ({
+            ...prev,
+            lessonPoints: prev.lessonPoints.map((point, i) =>
+                i === pointIndex
+                    ? {
+                          ...point,
+                          subPoints: [
+                              ...point.subPoints,
+                              {
+                                  title: "New Point",
+                                  content: "",
+                                  scripture: "",
+                              },
+                          ],
+                      }
+                    : point
+            ),
+        }));
+    };
+
+    // Delete sub-point
+    const deleteLessonSubPoint = (pointIndex: number, subIndex: number) => {
+        setContentData((prev) => ({
+            ...prev,
+            lessonPoints: prev.lessonPoints.map((point, i) =>
+                i === pointIndex
+                    ? {
+                          ...point,
+                          subPoints: point.subPoints.filter(
+                              (_, j) => j !== subIndex
+                          ),
+                      }
+                    : point
             ),
         }));
     };
@@ -559,57 +683,14 @@ const SundaySchoolApp = () => {
                     </div>
                 </div>
             </div> */}
-            <div className="sticky top-0 z-50 bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-lg">
-                <div className="container mx-auto px-4 py-4">
-                    <div className="flex flex-col md:flex-row justify-between items-center md:items-center gap-3">
-                        {/* Logo + Lesson Name */}
-                        <div className="flex flex-col md:flex-row items-center md:items-center text-center md:text-left gap-2">
-                            <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-2xl animate-pulse">
-                                <img
-                                    src={logo}
-                                    alt="Logo"
-                                    className="w-10 h-10 object-contain"
-                                />
-                            </div>
-                            <div className="flex flex-col">
-                                <p className="text-base font-semibold">
-                                    Sunday School Lesson
-                                </p>
-                                <p className="text-sm opacity-90">
-                                    {contentData.lessonDate}
-                                </p>
-                            </div>
-                        </div>
-
-                        {/* Controls */}
-                        <div className="flex gap-2 items-center mt-3 md:mt-0">
-                            <button
-                                onClick={() => adjustFontSize(-1)}
-                                className="p-2 hover:bg-white/20 rounded-lg transition"
-                            >
-                                <Minus size={20} />
-                            </button>
-                            <span className="px-2 text-sm">{fontSize}px</span>
-                            <button
-                                onClick={() => adjustFontSize(1)}
-                                className="p-2 hover:bg-white/20 rounded-lg transition"
-                            >
-                                <Plus size={20} />
-                            </button>
-                            <button
-                                onClick={toggleTheme}
-                                className="p-2 hover:bg-white/20 rounded-lg transition ml-2"
-                            >
-                                {darkMode ? (
-                                    <Sun size={24} />
-                                ) : (
-                                    <Moon size={24} />
-                                )}
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <Header
+                logo={logo}
+                contentData={contentData}
+                fontSize={fontSize}
+                adjustFontSize={adjustFontSize}
+                darkMode={darkMode}
+                toggleTheme={toggleTheme}
+            />
 
             {/* Main Content */}
             <div className="container mx-auto px-4 py-8 max-w-6xl">
@@ -914,7 +995,7 @@ const SundaySchoolApp = () => {
                                     </p>
                                 )}
 
-                                {/* <div className="space-y-6">
+                                <div className="space-y-6">
                                     {contentData.lessonPoints.map(
                                         (section, idx) => (
                                             <div
@@ -946,25 +1027,162 @@ const SundaySchoolApp = () => {
                                                                     : "bg-white border-gray-300"
                                                             }`}
                                                         />
-                                                        <textarea
-                                                            value={
-                                                                section.content
-                                                            }
-                                                            onChange={(e) =>
-                                                                updateLessonPoint(
-                                                                    idx,
-                                                                    "content",
-                                                                    e.target
-                                                                        .value
+                                                        {section.content && (
+                                                            <textarea
+                                                                value={
+                                                                    section.content
+                                                                }
+                                                                onChange={(e) =>
+                                                                    updateLessonPoint(
+                                                                        idx,
+                                                                        "content",
+                                                                        e.target
+                                                                            .value
+                                                                    )
+                                                                }
+                                                                className={`w-full px-3 py-2 rounded-lg border mb-3 ${
+                                                                    darkMode
+                                                                        ? "bg-gray-800 border-gray-600"
+                                                                        : "bg-white border-gray-300"
+                                                                }`}
+                                                                rows={3}
+                                                            />
+                                                        )}
+
+                                                        {/* Edit Sub-points */}
+                                                        <div className="ml-6 space-y-3 mt-3">
+                                                            {section.subPoints.map(
+                                                                (
+                                                                    subPoint,
+                                                                    subIdx
+                                                                ) => (
+                                                                    <div
+                                                                        key={
+                                                                            subIdx
+                                                                        }
+                                                                        className={`${
+                                                                            darkMode
+                                                                                ? "bg-gray-800"
+                                                                                : "bg-white"
+                                                                        } p-3 rounded-lg`}
+                                                                    >
+                                                                        <div className="flex justify-between items-start mb-2">
+                                                                            <span className="text-sm font-bold text-blue-600">
+                                                                                {String.fromCharCode(
+                                                                                    97 +
+                                                                                        subIdx
+                                                                                )}
+
+                                                                                .
+                                                                            </span>
+                                                                            <button
+                                                                                onClick={() =>
+                                                                                    deleteLessonSubPoint(
+                                                                                        idx,
+                                                                                        subIdx
+                                                                                    )
+                                                                                }
+                                                                                className="text-red-600 hover:text-red-800"
+                                                                            >
+                                                                                <X
+                                                                                    size={
+                                                                                        16
+                                                                                    }
+                                                                                />
+                                                                            </button>
+                                                                        </div>
+                                                                        <input
+                                                                            type="text"
+                                                                            value={
+                                                                                subPoint.title
+                                                                            }
+                                                                            onChange={(
+                                                                                e
+                                                                            ) =>
+                                                                                updateLessonSubPoint(
+                                                                                    idx,
+                                                                                    subIdx,
+                                                                                    "title",
+                                                                                    e
+                                                                                        .target
+                                                                                        .value
+                                                                                )
+                                                                            }
+                                                                            placeholder="Sub-point title"
+                                                                            className={`w-full px-3 py-1 rounded border mb-2 text-sm font-semibold ${
+                                                                                darkMode
+                                                                                    ? "bg-gray-700 border-gray-600"
+                                                                                    : "bg-gray-50 border-gray-300"
+                                                                            }`}
+                                                                        />
+                                                                        <textarea
+                                                                            value={
+                                                                                subPoint.content
+                                                                            }
+                                                                            onChange={(
+                                                                                e
+                                                                            ) =>
+                                                                                updateLessonSubPoint(
+                                                                                    idx,
+                                                                                    subIdx,
+                                                                                    "content",
+                                                                                    e
+                                                                                        .target
+                                                                                        .value
+                                                                                )
+                                                                            }
+                                                                            placeholder="Sub-point content"
+                                                                            className={`w-full px-3 py-1 rounded border mb-2 text-sm ${
+                                                                                darkMode
+                                                                                    ? "bg-gray-700 border-gray-600"
+                                                                                    : "bg-gray-50 border-gray-300"
+                                                                            }`}
+                                                                            rows={
+                                                                                2
+                                                                            }
+                                                                        />
+                                                                        <input
+                                                                            type="text"
+                                                                            value={
+                                                                                subPoint.scripture ||
+                                                                                ""
+                                                                            }
+                                                                            onChange={(
+                                                                                e
+                                                                            ) =>
+                                                                                updateLessonSubPoint(
+                                                                                    idx,
+                                                                                    subIdx,
+                                                                                    "scripture",
+                                                                                    e
+                                                                                        .target
+                                                                                        .value
+                                                                                )
+                                                                            }
+                                                                            placeholder="Scripture reference (optional)"
+                                                                            className={`w-full px-3 py-1 rounded border text-sm ${
+                                                                                darkMode
+                                                                                    ? "bg-gray-700 border-gray-600"
+                                                                                    : "bg-gray-50 border-gray-300"
+                                                                            }`}
+                                                                        />
+                                                                    </div>
                                                                 )
-                                                            }
-                                                            className={`w-full px-3 py-2 rounded-lg border ${
-                                                                darkMode
-                                                                    ? "bg-gray-800 border-gray-600"
-                                                                    : "bg-white border-gray-300"
-                                                            }`}
-                                                            rows={4}
-                                                        />
+                                                            )}
+                                                            <button
+                                                                onClick={() =>
+                                                                    addLessonSubPoint(
+                                                                        idx
+                                                                    )
+                                                                }
+                                                                className="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded text-sm flex items-center gap-1"
+                                                            >
+                                                                <Plus
+                                                                    size={14}
+                                                                />{" "}
+                                                                Add Sub-point
+                                                            </button>
+                                                        </div>
                                                     </>
                                                 ) : (
                                                     <>
@@ -972,82 +1190,62 @@ const SundaySchoolApp = () => {
                                                             {idx + 1}.{" "}
                                                             {section.title}
                                                         </h4>
-                                                        <p className="leading-relaxed">
-                                                            {section.content}
-                                                        </p>
+
+                                                        {section.content && (
+                                                            <p className="leading-relaxed mb-3">
+                                                                {
+                                                                    section.content
+                                                                }
+                                                            </p>
+                                                        )}
+
+                                                        {section.subPoints &&
+                                                            section.subPoints
+                                                                .length > 0 && (
+                                                                <ol className="list-[lower-alpha] ml-6 space-y-3">
+                                                                    {section.subPoints.map(
+                                                                        (
+                                                                            subPoint,
+                                                                            subIdx
+                                                                        ) => (
+                                                                            <li
+                                                                                key={
+                                                                                    subIdx
+                                                                                }
+                                                                            >
+                                                                                <strong>
+                                                                                    {
+                                                                                        subPoint.title
+                                                                                    }
+
+                                                                                    :
+                                                                                </strong>{" "}
+                                                                                {
+                                                                                    subPoint.content
+                                                                                }
+                                                                                {subPoint.scripture && (
+                                                                                    <button
+                                                                                        onClick={() =>
+                                                                                            showBibleVersions(
+                                                                                                subPoint.scripture
+                                                                                            )
+                                                                                        }
+                                                                                        className="ml-2 text-blue-600 hover:text-blue-800 text-sm"
+                                                                                    >
+                                                                                        📖
+                                                                                        Read{" "}
+                                                                                        {
+                                                                                            subPoint.scripture
+                                                                                        }
+                                                                                    </button>
+                                                                                )}
+                                                                            </li>
+                                                                        )
+                                                                    )}
+                                                                </ol>
+                                                            )}
                                                     </>
                                                 )}
-                                            </div>
-                                        )
-                                    )}
-                                </div> */}
-                                <div className="space-y-6">
-                                    {contentData.lessonPoints.map(
-                                        (section, idx) => (
-                                            <div
-                                                key={idx}
-                                                className={`${
-                                                    darkMode
-                                                        ? "bg-gray-700"
-                                                        : "bg-gray-50"
-                                                } p-5 rounded-lg`}
-                                            >
-                                                <h4 className="text-xl font-bold mb-2 text-teal-900">
-                                                    {idx + 1}. {section.title}
-                                                </h4>
-
-                                                {section.content && (
-                                                    <p className="leading-relaxed mb-3">
-                                                        {section.content}
-                                                    </p>
-                                                )}
-
-                                                {section.subPoints &&
-                                                    section.subPoints.length >
-                                                        0 && (
-                                                        <ol className="list-[lower-alpha] ml-6 space-y-3">
-                                                            {section.subPoints.map(
-                                                                (
-                                                                    subPoint,
-                                                                    subIdx
-                                                                ) => (
-                                                                    <li
-                                                                        key={
-                                                                            subIdx
-                                                                        }
-                                                                    >
-                                                                        <strong>
-                                                                            {
-                                                                                subPoint.title
-                                                                            }
-                                                                            :
-                                                                        </strong>{" "}
-                                                                        {
-                                                                            subPoint.content
-                                                                        }
-                                                                        {subPoint.scripture && (
-                                                                            <div className="mt-2">
-                                                                                <button
-                                                                                    onClick={() =>
-                                                                                        showBibleVersions(
-                                                                                            subPoint.scripture
-                                                                                        )
-                                                                                    }
-                                                                                    className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition flex items-center gap-2"
-                                                                                >
-                                                                                    📖
-                                                                                    Read{" "}
-                                                                                    {
-                                                                                        subPoint.scripture
-                                                                                    }
-                                                                                </button>
-                                                                            </div>
-                                                                        )}
-                                                                    </li>
-                                                                )
-                                                            )}
-                                                        </ol>
-                                                    )}
                                             </div>
                                         )
                                     )}
