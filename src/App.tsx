@@ -1,3 +1,4 @@
+import logo from "./assets/logo.png";
 import { useState, useEffect } from "react";
 import {
     Moon,
@@ -443,7 +444,7 @@ const SundaySchoolApp = () => {
                 <div className="text-center">
                     <div className="relative mb-8">
                         <div className="w-32 h-32 mx-auto bg-white rounded-full flex items-center justify-center shadow-2xl animate-pulse">
-                            <div className="text-6xl">📖</div>
+                           <img src={logo} alt="Logo" className="w-20 h-20 object-contain"/>
                         </div>
                         <div className="absolute inset-0 flex items-center justify-center">
                             <div className="w-32 h-32 rounded-full border-4 border-white/30 animate-ping"></div>
