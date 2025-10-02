@@ -1066,7 +1066,7 @@ const SundaySchoolApp = () => {
                                                                         } p-3 rounded-lg`}
                                                                     >
                                                                         <div className="flex justify-between items-start mb-2">
-                                                                            <span className="text-sm font-bold text-blue-600">
+                                                                            <span className="text-sm font-bold text-yellow-600">
                                                                                 {String.fromCharCode(
                                                                                     97 +
                                                                                         subIdx
