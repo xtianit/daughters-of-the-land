@@ -819,7 +819,8 @@ const SundaySchoolApp = () => {
                                         }
                                         className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition flex items-center gap-2"
                                     >
-                                        <BookOpen size={16} />Other Versions
+                                        <BookOpen size={16} />
+                                        Other Versions
                                     </button>
                                 </div>
 
@@ -1363,7 +1364,9 @@ const SundaySchoolApp = () => {
                                     <h4 className="text-xl font-semibold mb-4">
                                         Personal Commitments
                                     </h4>
-                                    <div className="flex gap-2 mb-4">
+
+                                    {/* Flex column on mobile, row on desktop */}
+                                    <div className="flex flex-col sm:flex-row gap-2 mb-4">
                                         <input
                                             type="text"
                                             value={commitmentInput}
@@ -1385,11 +1388,12 @@ const SundaySchoolApp = () => {
                                         />
                                         <button
                                             onClick={addCommitment}
-                                            className="bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded-lg transition flex items-center gap-2"
+                                            className="bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded-lg transition flex items-center justify-center gap-2 w-full sm:w-auto"
                                         >
                                             <Save size={16} /> Save
                                         </button>
                                     </div>
+
                                     <div className="space-y-2">
                                         {commitments.map((commitment, idx) => (
                                             <div
