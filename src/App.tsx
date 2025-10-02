@@ -1185,7 +1185,7 @@ const SundaySchoolApp = () => {
                                                     </>
                                                 ) : (
                                                     <>
-                                                        <h4 className="text-xl font-semibold mb-2 text-blue-600">
+                                                        <h4 className="text-xl font-semibold mb-2">
                                                             {idx + 1}.{" "}
                                                             {section.title}
                                                         </h4>
