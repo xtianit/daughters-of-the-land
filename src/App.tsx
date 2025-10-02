@@ -204,20 +204,44 @@ const SundaySchoolApp = () => {
         lessonPoints: [
             {
                 title: 'The clause "WENT OUT TO SEE THE DAUGHTERS OF THE LAND" denotes determination',
-                content:
-                    "To Be-Friend Unbelievers: Unbelieving friends will ruin you. To Experience The World: she felt that she was missing immorality, idolatry, stealing, drunkenness, etc and decided to make up. Pray and work not experience it. To Mix Up With the Ungodly: she was enticed by the many ungodly activities to overcome boredom but she could have been busy with many kingdom work. To Change Environment and People: The kingdom and people became obsolete and old fashioned in her heart like some present Christians leaving a pathway for trouble to invade.",
+                content: "",
+                subPoints: [
+                    {
+                        title: "To Be-Friend Unbelievers",
+                        content: "Unbelieving friends will ruin you.",
+                        scripture: "1 John 2:15-17",
+                    },
+                    {
+                        title: "To Experience The World",
+                        content:
+                            "She felt that she was missing immorality, idolatry, stealing, drunkenness, etc and decided to make up. Pray and work not experience it.",
+                    },
+                    {
+                        title: "To Mix Up With the Ungodly",
+                        content:
+                            "She was enticed by the many ungodly activities to overcome boredom but she could have been busy with many kingdom work.",
+                    },
+                    {
+                        title: "To Change Environment and People",
+                        content:
+                            "The kingdom and people became obsolete and old fashioned in her heart like some present Christians leaving a pathway for trouble to invade. Some environment and people are prone to trouble.",
+                    },
+                ],
             },
             {
                 title: "The Appealing World",
                 content:
                     "The world and its people often put up attractive advertisement that is meant to keep its captives and lure others. Let us not give ourselves to the world like Dinah and some Christians did.",
+                subPoints: [],
             },
             {
                 title: "Lack of Knowledge",
                 content:
                     "Dinah was ignorant of who and what she was and the privileges she has for being a child of the Kingdom of God. It is the case of many Christians today as they give up God for Grave, Grace for Disgrace, Heaven for Hell, Success for Suffering, etc. The world is crying for salvation only that they are negotiating for it by their terms and it is impossible. Don't dabble into the world nor admire them because it can open grave and because those inside are clamoring to where you are.",
+                subPoints: [],
             },
         ],
+
         conclusion:
             "Those who haven't known poverty and live in the slum may think that it is a pattern. Don't dare it because experience is awful. Child of God be warned.",
         prayerPoints: [
@@ -406,14 +430,14 @@ const SundaySchoolApp = () => {
     };
 
     // Update lesson point
-    const updateLessonPoint = (index: number, field: string, value: string) => {
-        setContentData((prev) => ({
-            ...prev,
-            lessonPoints: prev.lessonPoints.map((point, i) =>
-                i === index ? { ...point, [field]: value } : point
-            ),
-        }));
-    };
+    // const updateLessonPoint = (index: number, field: string, value: string) => {
+    //     setContentData((prev) => ({
+    //         ...prev,
+    //         lessonPoints: prev.lessonPoints.map((point, i) =>
+    //             i === index ? { ...point, [field]: value } : point
+    //         ),
+    //     }));
+    // };
 
     // Update prayer point
     const updatePrayerPoint = (index: number, value: string) => {
@@ -444,7 +468,11 @@ const SundaySchoolApp = () => {
                 <div className="text-center">
                     <div className="relative mb-8">
                         <div className="w-32 h-32 mx-auto bg-white rounded-full flex items-center justify-center shadow-2xl animate-pulse">
-                           <img src={logo} alt="Logo" className="w-20 h-20 object-contain"/>
+                            <img
+                                src={logo}
+                                alt="Logo"
+                                className="w-20 h-20 object-contain"
+                            />
                         </div>
                         <div className="absolute inset-0 flex items-center justify-center">
                             <div className="w-32 h-32 rounded-full border-4 border-white/30 animate-ping"></div>
@@ -488,18 +516,73 @@ const SundaySchoolApp = () => {
             style={{ fontSize: `${fontSize}px` }}
         >
             {/* Header */}
-            <div className="sticky top-0 z-50 bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-lg">
+            {/* <div className="sticky top-0 z-50 bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-lg">
                 <div className="container mx-auto px-4 py-4">
                     <div className="flex justify-between items-center">
                         <div>
-                            <h1 className="text-2xl md:text-3xl font-bold">
-                                Sunday School Lesson
-                            </h1>
+                            <div className="w-12 h-12 mx-auto bg-white rounded-full flex items-center justify-center shadow-2xl animate-pulse">
+                                <img
+                                    src={logo}
+                                    alt="Logo"
+                                    className="w-10 h-10 object-contain"
+                                />
+                            </div>
                             <p className="text-sm opacity-90">
                                 {contentData.lessonDate}
                             </p>
                         </div>
                         <div className="flex gap-2 items-center">
+                            <button
+                                onClick={() => adjustFontSize(-1)}
+                                className="p-2 hover:bg-white/20 rounded-lg transition"
+                            >
+                                <Minus size={20} />
+                            </button>
+                            <span className="px-2 text-sm">{fontSize}px</span>
+                            <button
+                                onClick={() => adjustFontSize(1)}
+                                className="p-2 hover:bg-white/20 rounded-lg transition"
+                            >
+                                <Plus size={20} />
+                            </button>
+                            <button
+                                onClick={toggleTheme}
+                                className="p-2 hover:bg-white/20 rounded-lg transition ml-2"
+                            >
+                                {darkMode ? (
+                                    <Sun size={24} />
+                                ) : (
+                                    <Moon size={24} />
+                                )}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div> */}
+            <div className="sticky top-0 z-50 bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-lg">
+                <div className="container mx-auto px-4 py-4">
+                    <div className="flex flex-col md:flex-row justify-between items-center md:items-center gap-3">
+                        {/* Logo + Lesson Name */}
+                        <div className="flex flex-col md:flex-row items-center md:items-center text-center md:text-left gap-2">
+                            <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-2xl animate-pulse">
+                                <img
+                                    src={logo}
+                                    alt="Logo"
+                                    className="w-10 h-10 object-contain"
+                                />
+                            </div>
+                            <div className="flex flex-col">
+                                <p className="text-base font-semibold">
+                                    Sunday School Lesson
+                                </p>
+                                <p className="text-sm opacity-90">
+                                    {contentData.lessonDate}
+                                </p>
+                            </div>
+                        </div>
+
+                        {/* Controls */}
+                        <div className="flex gap-2 items-center mt-3 md:mt-0">
                             <button
                                 onClick={() => adjustFontSize(-1)}
                                 className="p-2 hover:bg-white/20 rounded-lg transition"
@@ -535,7 +618,7 @@ const SundaySchoolApp = () => {
                 </h2>
 
                 {/* Tab Navigation */}
-                <div className="flex flex-wrap gap-2 mb-6 justify-center">
+                <div className="flex gap-2 mb-6 overflow-x-auto flex-nowrap md:flex-wrap justify-start md:justify-center scrollbar-hide">
                     {[
                         "intro",
                         "lesson",
@@ -547,7 +630,7 @@ const SundaySchoolApp = () => {
                         <button
                             key={tab}
                             onClick={() => handleTabChange(tab)}
-                            className={`px-6 py-3 rounded-lg font-semibold transition-all ${
+                            className={`px-6 py-3 rounded-lg font-semibold transition-all flex-shrink-0 ${
                                 activeTab === tab
                                     ? "bg-blue-600 text-white shadow-lg scale-105"
                                     : darkMode
@@ -560,7 +643,7 @@ const SundaySchoolApp = () => {
                     ))}
                     <button
                         onClick={() => handleTabChange("manage")}
-                        className={`px-2 py-3 rounded-lg font-semibold transition-all opacity-0 hover:opacity-10 ${
+                        className={`px-2 py-3 rounded-lg font-semibold transition-all flex-shrink-0 opacity-0 hover:opacity-10 ${
                             activeTab === "manage"
                                 ? "bg-blue-600 text-white shadow-lg scale-105"
                                 : darkMode
@@ -667,7 +750,7 @@ const SundaySchoolApp = () => {
                                                     "Genesis 34:1-2"
                                                 )
                                             }
-                                            className="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg transition"
+                                            className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition flex items-center gap-2"
                                         >
                                             Read Genesis 34:1-2
                                         </button>
@@ -677,7 +760,7 @@ const SundaySchoolApp = () => {
                                                     "Genesis 34:25-31"
                                                 )
                                             }
-                                            className="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg transition"
+                                            className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition flex items-center gap-2"
                                         >
                                             Read Genesis 34:25-31
                                         </button>
@@ -827,7 +910,7 @@ const SundaySchoolApp = () => {
                                     </p>
                                 )}
 
-                                <div className="space-y-6">
+                                {/* <div className="space-y-6">
                                     {contentData.lessonPoints.map(
                                         (section, idx) => (
                                             <div
@@ -890,6 +973,77 @@ const SundaySchoolApp = () => {
                                                         </p>
                                                     </>
                                                 )}
+                                            </div>
+                                        )
+                                    )}
+                                </div> */}
+                                <div className="space-y-6">
+                                    {contentData.lessonPoints.map(
+                                        (section, idx) => (
+                                            <div
+                                                key={idx}
+                                                className={`${
+                                                    darkMode
+                                                        ? "bg-gray-700"
+                                                        : "bg-gray-50"
+                                                } p-5 rounded-lg`}
+                                            >
+                                                <h4 className="text-xl font-semibold mb-2 text-blue-600">
+                                                    {idx + 1}. {section.title}
+                                                </h4>
+
+                                                {section.content && (
+                                                    <p className="leading-relaxed mb-3">
+                                                        {section.content}
+                                                    </p>
+                                                )}
+
+                                                {section.subPoints &&
+                                                    section.subPoints.length >
+                                                        0 && (
+                                                        <ol className="list-[lower-alpha] ml-6 space-y-3">
+                                                            {section.subPoints.map(
+                                                                (
+                                                                    subPoint,
+                                                                    subIdx
+                                                                ) => (
+                                                                    <li
+                                                                        key={
+                                                                            subIdx
+                                                                        }
+                                                                    >
+                                                                        <strong>
+                                                                            {
+                                                                                subPoint.title
+                                                                            }
+                                                                            :
+                                                                        </strong>{" "}
+                                                                        {
+                                                                            subPoint.content
+                                                                        }
+                                                                        {subPoint.scripture && (
+                                                                            <div className="mt-2">
+                                                                                <button
+                                                                                    onClick={() =>
+                                                                                        showBibleVersions(
+                                                                                            subPoint.scripture
+                                                                                        )
+                                                                                    }
+                                                                                    className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition flex items-center gap-2"
+                                                                                >
+                                                                                    📖
+                                                                                    Read{" "}
+                                                                                    {
+                                                                                        subPoint.scripture
+                                                                                    }
+                                                                                </button>
+                                                                            </div>
+                                                                        )}
+                                                                    </li>
+                                                                )
+                                                            )}
+                                                        </ol>
+                                                    )}
                                             </div>
                                         )
                                     )}
