@@ -10,6 +10,8 @@ import {
     X,
     Clock,
     Plus,
+    Lock,
+    Unlock,
 } from "lucide-react";
 
 // Scripture Database
@@ -152,8 +154,10 @@ const quizQuestions = [
 ];
 
 const SundaySchoolApp = () => {
+    const [showPaymentGate, setShowPaymentGate] = useState(true);
+    const [isPaid, setIsPaid] = useState(false);
     const [activeTab, setActiveTab] = useState("intro");
-    const [darkMode, setDarkMode] = useState(false);
+    const [darkMode, setDarkMode] = useState(true);
     const [fontSize, setFontSize] = useState(16);
     const [loading, setLoading] = useState(false);
     const [appLoading, setAppLoading] = useState(true);
@@ -581,9 +585,77 @@ const SundaySchoolApp = () => {
         }));
     };
 
+    // const themeClasses = darkMode
+    //     ? "bg-gray-900 text-white"
+    //     : "bg-gradient-to-br from-blue-50 to-indigo-100 text-gray-900";
+    const PAYSTACK_PUBLIC_KEY =
+        "pk_test_bed97038ebcf74b30219ed0500cfffc6e80948f1"; // Replace with your actual key
+    const PAYMENT_AMOUNT = 100000; // 5000 NGN in kobo
+
+    const handlePaystackSuccess = (reference: unknown) => {
+        console.log("Payment successful:", reference);
+        setIsPaid(true);
+        setShowPaymentGate(false);
+        // Here you would verify the payment on your backend
+    };
+
+    const handlePaystackClose = () => {
+        console.log("Payment closed");
+    };
+
+    const initializePaystack = () => {
+        if (!window.PaystackPop) {
+            alert("Paystack script not loaded!");
+            return;
+        }
+
+        // const paystack = (window as any).PaystackPop.setup({
+        //     key: PAYSTACK_PUBLIC_KEY,
+        //     email: "user@example.com",
+        //     amount: PAYMENT_AMOUNT, // must be in kobo
+        //     currency: "NGN",
+        //     reference: "SSA_" + Math.floor(Math.random() * 1000000000 + 1),
+        //     onClose: () => handlePaystackClose(),
+        //     callback: (transaction: unknown) =>
+        //         handlePaystackSuccess(transaction),
+        // });
+
+        // const paystack = window.PaystackPop.setup({
+        //     key: PAYSTACK_PUBLIC_KEY,
+        //     email: "user@example.com",
+        //     amount: PAYMENT_AMOUNT, // must be in kobo
+        //     currency: "NGN",
+        //     reference: "SSA_" + Math.floor(Math.random() * 1000000000 + 1),
+        //     onClose: () => handlePaystackClose(),
+        //     callback: (transaction: unknown) =>
+        //         handlePaystackSuccess(transaction),
+        // });
+        const paystack = window.PaystackPop.setup({
+            key: PAYSTACK_PUBLIC_KEY,
+            email: "user@example.com",
+            amount: PAYMENT_AMOUNT, // must be in kobo
+            currency: "NGN",
+            reference: "SSA_" + Math.floor(Math.random() * 1000000000 + 1),
+            onClose: () => handlePaystackClose(),
+            callback: (transaction: PaystackResponse) =>
+                handlePaystackSuccess(transaction),
+        });
+
+        // Open the checkout iframe
+        paystack.openIframe();
+    };
+
+    const handleFreePlan = () => {
+        setShowPaymentGate(false);
+        setIsPaid(false);
+    };
     const themeClasses = darkMode
-        ? "bg-gray-900 text-white"
-        : "bg-gradient-to-br from-blue-50 to-indigo-100 text-gray-900";
+        ? "bg-gradient-to-br from-gray-900 via-blue-900 to-green-900 text-white"
+        : "bg-gradient-to-br from-amber-50 via-orange-50 to-rose-100 text-gray-900";
+
+    // const themeClasses = darkMode
+    //     ? "bg-radial from-pink-400 via-fuchsia-600 to-purple-800 text-white bg-400% animate-gradient"
+    //     : "bg-gradient-to-br from-amber-50 via-orange-100 to-rose-200 text-gray-900 bg-400% animate-gradient";
 
     // Loading Screen
     if (appLoading) {
@@ -633,12 +705,190 @@ const SundaySchoolApp = () => {
             </div>
         );
     }
+    if (showPaymentGate) {
+        return (
+            <div
+                className={`min-h-screen ${themeClasses} flex items-center justify-center p-4 relative overflow-hidden`}
+            >
+                {/* Animated background elements */}
+                <div className="absolute inset-0 overflow-hidden">
+                    <div className="absolute w-96 h-96 bg-purple-500/30 rounded-full blur-3xl -top-48 -left-48 animate-pulse"></div>
+                    <div
+                        className="absolute w-96 h-96 bg-blue-500/30 rounded-full blur-3xl -bottom-48 -right-48 animate-pulse"
+                        style={{ animationDelay: "1s" }}
+                    ></div>
+                    <div
+                        className="absolute w-64 h-64 bg-pink-500/20 rounded-full blur-3xl top-1/2 left-1/2 animate-pulse"
+                        style={{ animationDelay: "2s" }}
+                    ></div>
+                </div>
+
+                <div className="max-w-4xl w-full relative z-10">
+                    {/* Logo and Title */}
+                    <div className="text-center mb-12">
+                        <div className="w-24 h-24 mx-auto mb-6 bg-white/10 backdrop-blur-xl rounded-full flex items-center justify-center shadow-2xl border border-white/20">
+                            <img
+                                src={logo}
+                                alt="Logo"
+                                className="w-16 h-16 object-contain"
+                            />
+                        </div>
+                        <h1 className="text-4xl md:text-5xl font-bold mb-3 bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
+                            Sunday School Lesson
+                        </h1>
+                        <p className="text-xl opacity-80">
+                            Visiting the Daughters of the Land
+                        </p>
+                    </div>
+
+                    {/* Payment Cards */}
+                    <div className="grid md:grid-cols-2 gap-6">
+                        {/* Free Plan */}
+                        <div className="group relative">
+                            <div className="absolute inset-0 bg-gradient-to-r from-green-500 to-emerald-600 rounded-2xl blur opacity-25 group-hover:opacity-40 transition duration-500"></div>
+                            <div className="relative bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl p-8 hover:bg-white/15 transition duration-300 shadow-2xl">
+                                <div className="flex items-center justify-between mb-6">
+                                    <h3 className="text-2xl font-bold">
+                                        Free Access
+                                    </h3>
+                                    <Unlock
+                                        className="text-green-400"
+                                        size={32}
+                                    />
+                                </div>
+                                <div className="mb-6">
+                                    <p className="text-4xl font-bold mb-2">
+                                        ₦0
+                                    </p>
+                                    <p className="opacity-70">View Only Mode</p>
+                                </div>
+                                <ul className="space-y-3 mb-8">
+                                    <li className="flex items-center gap-2">
+                                        <CheckCircle
+                                            size={20}
+                                            className="text-green-400"
+                                        />
+                                        <span>Read all lesson content</span>
+                                    </li>
+                                    <li className="flex items-center gap-2">
+                                        <CheckCircle
+                                            size={20}
+                                            className="text-green-400"
+                                        />
+                                        <span>Take interactive quizzes</span>
+                                    </li>
+                                    <li className="flex items-center gap-2">
+                                        <X size={20} className="text-red-400" />
+                                        <span className="opacity-50">
+                                            No content editing
+                                        </span>
+                                    </li>
+                                    <li className="flex items-center gap-2">
+                                        <X size={20} className="text-red-400" />
+                                        <span className="opacity-50">
+                                            No scripture management
+                                        </span>
+                                    </li>
+                                </ul>
+                                <button
+                                    onClick={handleFreePlan}
+                                    className="w-full py-4 bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 rounded-xl font-semibold text-white shadow-lg transform hover:scale-105 transition duration-300"
+                                >
+                                    Continue Free
+                                </button>
+                            </div>
+                        </div>
+
+                        {/* Premium Plan */}
+                        <div className="group relative">
+                            <div className="absolute inset-0 bg-gradient-to-r from-purple-500 to-pink-600 rounded-2xl blur opacity-25 group-hover:opacity-40 transition duration-500"></div>
+                            <div className="relative bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl p-8 hover:bg-white/15 transition duration-300 shadow-2xl">
+                                <div className="absolute -top-3 -right-3 bg-gradient-to-r from-yellow-400 to-orange-500 text-gray-900 px-4 py-1 rounded-full text-sm font-bold shadow-lg">
+                                    BEST VALUE
+                                </div>
+                                <div className="flex items-center justify-between mb-6">
+                                    <h3 className="text-2xl font-bold">
+                                        Premium Access
+                                    </h3>
+                                    <Lock
+                                        className="text-purple-400"
+                                        size={32}
+                                    />
+                                </div>
+                                <div className="mb-6">
+                                    <p className="text-4xl font-bold mb-2">
+                                        ₦5,000
+                                    </p>
+                                    <p className="opacity-70">Full Access</p>
+                                </div>
+                                <ul className="space-y-3 mb-8">
+                                    <li className="flex items-center gap-2">
+                                        <CheckCircle
+                                            size={20}
+                                            className="text-purple-400"
+                                        />
+                                        <span>Everything in Free</span>
+                                    </li>
+                                    <li className="flex items-center gap-2">
+                                        <CheckCircle
+                                            size={20}
+                                            className="text-purple-400"
+                                        />
+                                        <span>Edit all lesson content</span>
+                                    </li>
+                                    <li className="flex items-center gap-2">
+                                        <CheckCircle
+                                            size={20}
+                                            className="text-purple-400"
+                                        />
+                                        <span>Manage Bible scriptures</span>
+                                    </li>
+                                    <li className="flex items-center gap-2">
+                                        <CheckCircle
+                                            size={20}
+                                            className="text-purple-400"
+                                        />
+                                        <span>Save your commitments</span>
+                                    </li>
+                                    <li className="flex items-center gap-2">
+                                        <CheckCircle
+                                            size={20}
+                                            className="text-purple-400"
+                                        />
+                                        <span>Priority support</span>
+                                    </li>
+                                </ul>
+                                <button
+                                    onClick={initializePaystack}
+                                    className="w-full py-4 bg-gradient-to-r from-purple-500 to-pink-600 hover:from-purple-600 hover:to-pink-700 rounded-xl font-semibold text-white shadow-lg transform hover:scale-105 transition duration-300"
+                                >
+                                    Unlock Premium
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p className="text-center mt-8 opacity-70 text-sm">
+                        Secure payment powered by Paystack • All transactions
+                        are encrypted
+                    </p>
+                </div>
+            </div>
+        );
+    }
 
     return (
         <div
-            className={`min-h-screen ${themeClasses} transition-colors duration-300`}
+            className={`min-h-screen ${themeClasses} transition-all duration-500 relative`}
             style={{ fontSize: `${fontSize}px` }}
         >
+            <div className="fixed inset-0 overflow-hidden pointer-events-none">
+                <div className="absolute w-96 h-96 bg-purple-500/20 rounded-full blur-3xl top-0 left-1/4 animate-pulse"></div>
+                <div
+                    className="absolute w-96 h-96 bg-blue-500/20 rounded-full blur-3xl bottom-0 right-1/4 animate-pulse"
+                    style={{ animationDelay: "1s" }}
+                ></div>
+            </div>
             {/* Header */}
             {/* <div className="sticky top-0 z-50 bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-lg">
                 <div className="container mx-auto px-4 py-4">
@@ -693,17 +943,13 @@ const SundaySchoolApp = () => {
             />
 
             {/* Main Content */}
-            <div className="container mx-auto px-4 py-8 max-w-6xl">
-                <h2
-                    className="text-3xl md:text-4xl font-bold text-center mb-6 
-             bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 
-             bg-[length:200%_200%] bg-clip-text text-transparent animate-gradient"
-                >
+            <div className="container mx-auto px-4 py-8 max-w-6xl relative z-10">
+                <h2 className="text-3xl md:text-4xl font-bold text-center mb-6 bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
                     {contentData.lessonTitle}
                 </h2>
 
                 {/* Tab Navigation */}
-                <div className="flex gap-2 mb-6 overflow-x-auto flex-nowrap md:flex-wrap justify-start md:justify-center scrollbar-hide">
+                <div className="flex gap-2 mb-6 overflow-x-auto flex-nowrap md:flex-wrap justify-start md:justify-center scrollbar-hide backdrop-blur-sm bg-white/5 p-2 rounded-2xl border border-white/10">
                     {[
                         "intro",
                         "lesson",
@@ -715,31 +961,31 @@ const SundaySchoolApp = () => {
                         <button
                             key={tab}
                             onClick={() => handleTabChange(tab)}
-                            className={`px-6 py-3 rounded-lg font-semibold transition-all flex-shrink-0 ${
+                            className={`px-6 py-3 rounded-xl font-semibold transition-all flex-shrink-0 ${
                                 activeTab === tab
-                                    ? "bg-blue-600 text-white shadow-lg scale-105"
+                                    ? "bg-gradient-to-r from-purple-500 to-pink-600 text-white shadow-lg scale-105"
                                     : darkMode
-                                    ? "bg-gray-800 hover:bg-gray-700 text-gray-300"
-                                    : "bg-white hover:bg-gray-50 text-gray-700 shadow"
+                                    ? "bg-white/10 backdrop-blur-md hover:bg-white/20 border border-white/10"
+                                    : "bg-black/10 backdrop-blur-md hover:bg-black/20 border border-black/10"
                             }`}
                         >
                             {tab.charAt(0).toUpperCase() + tab.slice(1)}
                         </button>
                     ))}
-                    <button
-                        onClick={() => handleTabChange("manage")}
-                        className={`px-2 py-3 rounded-lg font-semibold transition-all flex-shrink-0 opacity-0 hover:opacity-10 ${
-                            activeTab === "manage"
-                                ? "bg-blue-600 text-white shadow-lg scale-105"
-                                : darkMode
-                                ? "bg-gray-800 text-gray-300"
-                                : "bg-white text-gray-700"
-                        }`}
-                        title="Admin"
-                        style={{ width: "40px" }}
-                    >
-                        <Edit2 size={16} className="mx-auto" />
-                    </button>
+                    {isPaid && (
+                        <button
+                            onClick={() => handleTabChange("manage")}
+                            className={`px-2 py-3 rounded-xl font-semibold transition-all flex-shrink-0 opacity-0 hover:opacity-10 ${
+                                activeTab === "manage"
+                                    ? "bg-gradient-to-r from-purple-500 to-pink-600 text-white shadow-lg scale-105"
+                                    : "bg-white/10 backdrop-blur-md"
+                            }`}
+                            title="Admin"
+                            style={{ width: "40px" }}
+                        >
+                            <Edit2 size={16} className="mx-auto" />
+                        </button>
+                    )}
                 </div>
 
                 {/* Loading Spinner */}
@@ -749,13 +995,9 @@ const SundaySchoolApp = () => {
                     </div>
                 )}
 
-                {/* Tab Content */}
+                {/* Glassmorphism Tab Content */}
                 {!loading && (
-                    <div
-                        className={`${
-                            darkMode ? "bg-gray-800" : "bg-white"
-                        } rounded-xl shadow-xl p-6 md:p-8`}
-                    >
+                    <div className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl shadow-2xl p-6 md:p-8">
                         {/* Introduction Tab */}
                         {activeTab === "intro" && (
                             <div className="space-y-6">
@@ -1629,7 +1871,7 @@ const SundaySchoolApp = () => {
                         )}
 
                         {/* Manage Scriptures Tab */}
-                        {activeTab === "manage" && (
+                        {activeTab === "manage" && isPaid && (
                             <div className="space-y-6">
                                 <div className="flex justify-between items-center mb-4">
                                     <h3 className="text-2xl font-bold">
@@ -1752,6 +1994,27 @@ const SundaySchoolApp = () => {
                                         )
                                     )}
                                 </div>
+                            </div>
+                        )}
+                        {activeTab === "manage" && !isPaid && (
+                            <div className="text-center py-12">
+                                <Lock
+                                    size={64}
+                                    className="mx-auto mb-4 text-purple-400"
+                                />
+                                <h3 className="text-2xl font-bold mb-4">
+                                    Premium Feature
+                                </h3>
+                                <p className="mb-6">
+                                    Upgrade to Premium to access scripture
+                                    management
+                                </p>
+                                <button
+                                    onClick={() => setShowPaymentGate(true)}
+                                    className="bg-gradient-to-r from-purple-500 to-pink-600 hover:from-purple-600 hover:to-pink-700 text-white px-8 py-3 rounded-xl font-semibold"
+                                >
+                                    Unlock Now
+                                </button>
                             </div>
                         )}
                     </div>
