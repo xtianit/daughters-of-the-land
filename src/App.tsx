@@ -1119,6 +1119,19 @@ const SundaySchoolApp = () => {
                                             {contentData.introduction}
                                         </p>
                                     )}
+                                    <div className="mt-2">
+                                        <button
+                                            onClick={() =>
+                                                showBibleVersions(
+                                                    "Galatians 5:17"
+                                                )
+                                            }
+                                            className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition flex items-center gap-2"
+                                        >
+                                            <BookOpen size={16} />
+                                            Galatians 5:17
+                                        </button>
+                                    </div>
                                 </div>
 
                                 <div
